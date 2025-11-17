@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Applicants for: {{ job.title }}</h2>
+
+  {% if applications %}
+    <table class="table">
+      <thead><tr><th>User</th><th>Email</th><th>Cover Letter</th><th>Resume</th><th>Applied At</th></tr></thead>
+      <tbody>
+        {% for a in applications %}
+          <tr>
+            <td>{{ a.user.username }}</td>
+            <td>{{ a.user.email }}</td>
+            <td><pre class="cover">{{ a.cover_letter or '-' }}</pre></td>
+            <td>
+              {% if a.resume_filename %}
+                <a class="btn-outline" href="{{ url_for('download_resume', application_id=a.id) }}">Download</a>
+                <span class="muted">{{ a.resume_filename }}</span>
+              {% else %}
+                <em class="muted">No resume</em>
+              {% endif %}
+            </td>
+            <td>{{ a.applied_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No applicants yet.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Latest Job Openings</h1>
+
+  {% if jobs %}
+    <ul class="job-list">
+      {% for j in jobs %}
+        <li class="job-card">
+          <div class="job-info">
+            <h3><a href="{{ url_for('job_detail', job_id=j.id) }}">{{ j.title }}</a></h3>
+            <p class="company">{{ j.company }} <span class="dot">•</span> <span class="location">{{ j.location or 'Remote/Not specified' }}</span></p>
+            <p class="muted">Posted {{ j.posted_at.strftime('%Y-%m-%d') }}</p>
+          </div>
+          <div class="job-actions">
+            <a class="btn-outline" href="{{ url_for('job_detail', job_id=j.id) }}">View</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No jobs found. Admins can <a href="{{ url_for('admin_login') }}">login</a> to post jobs.</p>
+  {% endif %}
+{% endblock %}

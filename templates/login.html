@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Login</h2>
+    <form method="post">
+      <label>Username or Email</label>
+      <input name="email_or_username" required>
+
+      <label>Password</label>
+      <input name="password" type="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <p class="muted">New here? <a href="{{ url_for('register') }}">Register</a></p>
+  </div>
+{% endblock %}

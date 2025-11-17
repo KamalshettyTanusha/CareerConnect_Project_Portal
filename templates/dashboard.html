@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>My Applications</h2>
+
+  {% if applications %}
+    <table class="table">
+      <thead><tr><th>Job</th><th>Company</th><th>Resume</th><th>Applied At</th></tr></thead>
+      <tbody>
+        {% for a in applications %}
+          <tr>
+            <td><a href="{{ url_for('job_detail', job_id=a.job.id) }}">{{ a.job.title }}</a></td>
+            <td>{{ a.job.company }}</td>
+            <td>
+              {% if a.resume_filename %}
+                <span class="muted">{{ a.resume_filename }}</span>
+              {% else %}
+                <em class="muted">No resume</em>
+              {% endif %}
+            </td>
+            <td>{{ a.applied_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You haven't applied to any jobs yet. Browse <a href="{{ url_for('index') }}">jobs</a>.</p>
+  {% endif %}
+{% endblock %}

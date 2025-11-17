@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Post a Job</h2>
+    <form method="post">
+      <label>Title</label>
+      <input name="title" required>
+      <label>Company</label>
+      <input name="company" required>
+      <label>Location</label>
+      <input name="location">
+      <label>Description</label>
+      <textarea name="description" rows="8" required></textarea>
+      <button type="submit">Post Job</button>
+    </form>
+  </div>
+{% endblock %}

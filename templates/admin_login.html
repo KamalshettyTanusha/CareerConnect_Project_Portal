@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Admin Login</h2>
+    <form method="post">
+      <label>Admin Username or Email</label>
+      <input name="email_or_username" required>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button type="submit">Admin Login</button>
+    </form>
+  </div>
+{% endblock %}

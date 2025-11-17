@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ job.title }}</h2>
+  <p class="company">{{ job.company }} <span class="dot">•</span> <span class="location">{{ job.location or 'N/A' }}</span></p>
+  <p class="muted">Posted: {{ job.posted_at.strftime('%Y-%m-%d %H:%M') }}</p>
+
+  <section class="card">
+    <h3>Job description</h3>
+    <p>{{ job.description }}</p>
+  </section>
+
+  {% if current_user.is_authenticated and (not (g.user_model and g.user_model.is_admin)) %}
+    <section class="card">
+      <h3>Apply for this job</h3>
+      <form method="post" enctype="multipart/form-data">
+        <label>Cover Letter (optional)</label>
+        <textarea name="cover_letter" rows="6"></textarea>
+
+        <label>Resume (PDF/DOC/DOCX)</label>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx">
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </section>
+  {% else %}
+    <p><em>Login as a user to apply.</em></p>
+  {% endif %}
+{% endblock %}

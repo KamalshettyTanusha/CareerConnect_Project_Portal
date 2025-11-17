@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="admin-header">
+    <h2>Admin Dashboard</h2>
+    <a class="btn" href="{{ url_for('post_job') }}">Post a new job</a>
+  </div>
+
+  {% if jobs %}
+    <ul class="job-list">
+      {% for j in jobs %}
+        <li class="job-card">
+          <div class="job-info">
+            <h3>{{ j.title }}</h3>
+            <p class="company">{{ j.company }} <span class="dot">•</span> <span class="location">{{ j.location or 'N/A' }}</span></p>
+          </div>
+          <div class="job-actions">
+            <a class="btn-outline" href="{{ url_for('view_applicants', job_id=j.id) }}">View applicants ({{ j.applications|length }})</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No jobs posted yet.</p>
+  {% endif %}
+{% endblock %}
